@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SheStrength — Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --neon:#ff2f92; --neon-dim:rgba(255,47,146,0.15); --bg:#1a0d14;
+  --surface:rgba(255,47,146,0.05); --text:#f2dce8; --muted:#c08098;
+  --nav-bg:rgba(26,13,20,0.92); --hero-grad:rgba(26,13,20,0.92);
+  --hero-grad2:rgba(26,13,20,0.15); --hero-bottom:rgba(26,13,20,1);
+  --stat-bg:#1a0d14; --exp-border:rgba(255,47,146,0.35);
+  --exp-hover-bg:rgba(255,47,146,0.07); --hours-border:rgba(255,47,146,0.12);
+  --footer-border:rgba(255,47,146,0.12); --card-bg:#1a0d14;
+  --section-alt:rgba(255,47,146,0.03);
+}
+body.light-mode {
+  --bg:#fdf0f6; --surface:rgba(255,47,146,0.05); --text:#1a0010; --muted:#884466;
+  --nav-bg:rgba(253,240,246,0.92); --hero-grad:rgba(253,240,246,0.93);
+  --hero-grad2:rgba(253,240,246,0.1); --hero-bottom:rgba(253,240,246,1);
+  --stat-bg:#fdf0f6; --exp-border:rgba(255,47,146,0.4);
+  --exp-hover-bg:rgba(255,47,146,0.08); --hours-border:rgba(255,47,146,0.15);
+  --footer-border:rgba(255,47,146,0.12); --card-bg:#fdf0f6;
+  --section-alt:rgba(255,47,146,0.04);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Poppins',sans-serif;overflow-x:hidden;transition:background .4s,color .4s}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:1000;opacity:.6}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;z-index:900;transition:background .4s}
+nav.scrolled{background:var(--nav-bg);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,47,146,.2)}
+.nav-logo{font-family:'Orbitron',sans-serif;font-size:22px;letter-spacing:4px;color:var(--text);text-decoration:none}
+.nav-logo span{color:var(--neon)}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:12px;letter-spacing:2px;text-transform:uppercase;transition:color .3s}
+.nav-links a:hover,.nav-links a.active{color:var(--neon)}
+.nav-cta{padding:10px 24px;border:1px solid var(--neon);border-radius:2px;color:var(--neon)!important;font-size:11px!important;letter-spacing:3px!important;transition:background .3s,color .3s!important}
+.nav-cta:hover{background:var(--neon)!important;color:#000!important}
+.theme-toggle{width:44px;height:24px;border-radius:12px;background:rgba(255,47,146,.2);border:1.5px solid rgba(255,47,146,.5);cursor:pointer;position:relative;flex-shrink:0;transition:background .3s}
+.theme-toggle::after{content:'🌙';position:absolute;top:50%;left:3px;transform:translateY(-50%);font-size:13px;transition:left .3s;line-height:1}
+body.light-mode .theme-toggle::after{content:'☀️';left:22px}
+
+/* HERO */
+.hero{min-height:100vh;position:relative;display:flex;align-items:flex-end;padding:0 6% 10vh;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(to right,var(--hero-grad) 45%,var(--hero-grad2) 100%),url('https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1600') center/cover no-repeat;transition:background .4s}
+.hero-bg::after{content:'';position:absolute;bottom:0;left:0;right:0;height:300px;background:linear-gradient(to top,var(--hero-bottom),transparent)}
+.hero-content{position:relative;z-index:2;max-width:700px;padding-top:120px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--neon);margin-bottom:28px;opacity:0;animation:fadeUp 1s .2s forwards}
+.hero-eyebrow::before{content:'';width:40px;height:1px;background:var(--neon)}
+.hero h1{font-family:'Orbitron',sans-serif;font-size:clamp(56px,9vw,120px);line-height:1.05;letter-spacing:2px;color:var(--neon);text-shadow:0 0 14px var(--neon),0 0 40px var(--neon);opacity:0;animation:fadeUp 1s .4s forwards}
+.hero-sub{margin-top:28px;font-size:16px;color:var(--muted);max-width:420px;line-height:1.7;font-weight:300;opacity:0;animation:fadeUp 1s .6s forwards}
+.hero-actions{margin-top:44px;display:flex;gap:20px;align-items:center;opacity:0;animation:fadeUp 1s .8s forwards}
+.btn-primary{padding:16px 44px;background:var(--neon);color:#000;text-decoration:none;font-size:12px;font-weight:500;letter-spacing:3px;text-transform:uppercase;border-radius:2px;transition:transform .2s,box-shadow .2s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(255,47,146,.5)}
+.btn-ghost{color:var(--muted);text-decoration:none;font-size:12px;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:10px;transition:color .3s}
+.btn-ghost::after{content:'↓';font-size:18px;transition:transform .3s}
+.btn-ghost:hover{color:var(--text)}
+.btn-ghost:hover::after{transform:translateY(4px)}
+
+/* MARQUEE */
+.marquee-wrap{overflow:hidden;padding:24px 0;border-top:1px solid rgba(255,47,146,.15);border-bottom:1px solid rgba(255,47,146,.15);background:rgba(255,47,146,.04)}
+.marquee-track{display:flex;gap:60px;width:max-content;animation:marquee 22s linear infinite;white-space:nowrap}
+.marquee-item{font-family:'Orbitron',sans-serif;font-size:13px;letter-spacing:5px;color:var(--muted);display:flex;align-items:center;gap:60px}
+.marquee-item::after{content:'✦';color:var(--neon);font-size:10px}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* STATS */
+.stats{padding:80px 6%;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,47,146,.12)}
+.stat-cell{background:var(--stat-bg);padding:48px 36px;position:relative;overflow:hidden;transition:background .4s}
+.stat-num{font-family:'Orbitron',sans-serif;font-size:72px;color:var(--neon);line-height:1;letter-spacing:2px}
+.stat-label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-top:8px}
+
+/* PHILOSOPHY */
+.philosophy{padding:120px 6%;display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center}
+.philosophy-img{position:relative;height:600px}
+.phil-img-main{position:absolute;inset:0;border-radius:4px;background:linear-gradient(to bottom,transparent 60%,var(--bg)),url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=900') center/cover;border:1px solid rgba(255,47,146,.2)}
+.phil-img-accent{position:absolute;bottom:-30px;right:-30px;width:220px;height:280px;border-radius:4px;background:url('https://images.unsplash.com/photo-1599058917212-d750089bc07b?w=600') center/cover;border:3px solid var(--bg);outline:1px solid rgba(255,47,146,.3)}
+.phil-tag{position:absolute;top:30px;left:-20px;background:var(--neon);color:#000;font-size:10px;letter-spacing:3px;text-transform:uppercase;padding:8px 16px;font-weight:500}
+.philosophy-text .overline{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--neon);margin-bottom:20px;display:block}
+.philosophy-text h2{font-family:'Orbitron',sans-serif;font-size:clamp(32px,4vw,52px);line-height:1.1;letter-spacing:2px;color:var(--text);margin-bottom:28px}
+.philosophy-text h2 em{color:var(--neon);font-style:normal;text-shadow:0 0 20px rgba(255,47,146,.4)}
+.philosophy-text p{font-size:15px;color:var(--muted);line-height:1.9;font-weight:300;max-width:440px;margin-bottom:20px}
+
+/* PROGRAMS PREVIEW */
+.programs{padding:100px 6%}
+.section-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px}
+.section-header h2{font-family:'Orbitron',sans-serif;font-size:clamp(28px,4vw,48px);letter-spacing:2px;color:var(--text);line-height:1.1}
+.section-header h2 span{color:var(--neon)}
+.section-header p{font-size:13px;color:var(--muted);letter-spacing:1px;max-width:280px;text-align:right;line-height:1.6}
+.programs-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2px;background:rgba(255,47,146,.1)}
+.prog-card{position:relative;overflow:hidden;background:var(--bg)}
+.prog-img{height:440px;background-size:cover;background-position:center;transition:transform .7s cubic-bezier(.25,.46,.45,.94)}
+.prog-card:not(:first-child) .prog-img{height:300px}
+.prog-card:hover .prog-img{transform:scale(1.06)}
+.prog-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,13,20,.95) 30%,transparent 70%);display:flex;flex-direction:column;justify-content:flex-end;padding:32px}
+.prog-num{font-family:'Orbitron',sans-serif;font-size:72px;color:rgba(255,255,255,.05);line-height:1;position:absolute;top:16px;right:20px}
+.prog-tag{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--neon);margin-bottom:8px}
+.prog-title{font-family:'Orbitron',sans-serif;font-size:20px;letter-spacing:1px;color:#fff;line-height:1.2;margin-bottom:10px}
+.prog-desc{font-size:13px;color:var(--muted);line-height:1.6;font-weight:300;max-height:0;overflow:hidden;transition:max-height .4s,opacity .4s;opacity:0}
+.prog-card:hover .prog-desc{max-height:60px;opacity:1}
+.view-all-wrap{text-align:center;margin-top:48px}
+.btn-outline{display:inline-block;padding:14px 44px;border:1px solid var(--neon);color:var(--neon);text-decoration:none;font-size:12px;letter-spacing:3px;text-transform:uppercase;border-radius:2px;transition:background .3s,color .3s}
+.btn-outline:hover{background:var(--neon);color:#000}
+
+/* PULL QUOTE */
+.pull-quote{padding:120px 6%;position:relative;overflow:hidden}
+.pull-quote::before{content:'"';position:absolute;font-family:'Georgia',serif;font-size:600px;color:rgba(255,47,146,.04);line-height:.7;top:0;left:-20px;pointer-events:none}
+.pull-quote blockquote{max-width:900px;margin:0 auto;text-align:center}
+.pull-quote blockquote p{font-family:'Orbitron',sans-serif;font-size:clamp(20px,3vw,36px);line-height:1.5;color:var(--text);font-weight:500}
+.pull-quote blockquote p em{color:var(--neon);font-style:normal}
+.pull-quote cite{display:block;margin-top:32px;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--muted)}
+
+/* EXPERIENCE */
+.experience{padding:100px 6%;display:grid;grid-template-columns:1fr 2fr;gap:80px;align-items:start}
+.exp-left h2{font-family:'Orbitron',sans-serif;font-size:clamp(28px,3vw,42px);letter-spacing:2px;line-height:1.1;color:var(--text);position:sticky;top:120px}
+.exp-left h2 span{display:block;color:var(--neon)}
+.exp-list{display:flex;flex-direction:column;gap:2px}
+.exp-item{padding:36px 40px;background:var(--surface);border:1px solid transparent;display:flex;gap:32px;align-items:flex-start;transition:border-color .3s,background .3s}
+.exp-item:hover{border-color:var(--exp-border);background:var(--exp-hover-bg)}
+.exp-icon{width:44px;height:44px;border:1px solid rgba(255,47,146,.4);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;color:var(--neon)}
+.exp-text h4{font-family:'Orbitron',sans-serif;font-size:16px;letter-spacing:1px;color:var(--text);margin-bottom:8px}
+.exp-text p{font-size:14px;color:var(--muted);line-height:1.7;font-weight:300}
+
+/* TIMINGS */
+.timings{padding:100px 6%}
+.timings-header{text-align:center;margin-bottom:60px}
+.timings-header .overline{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--neon);margin-bottom:16px;display:block}
+.timings-header h2{font-family:'Orbitron',sans-serif;font-size:clamp(28px,3vw,42px);letter-spacing:2px;color:var(--text);line-height:1.1}
+.timings-header h2 span{color:var(--neon)}
+.timings-header p{font-size:14px;color:var(--muted);margin-top:14px;font-weight:300}
+.hours-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:900px;margin:0 auto}
+.hours-card{background:var(--surface);border:1px solid rgba(255,47,146,.12);border-radius:8px;padding:36px 32px;text-align:center;transition:border-color .3s,background .3s}
+.hours-card:hover{border-color:rgba(255,47,146,.35);background:var(--exp-hover-bg)}
+.hours-card.open{border-color:rgba(255,47,146,.25)}
+.hours-card.closed-card{opacity:.55}
+.hours-card-day{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.hours-card-time{font-family:'Orbitron',sans-serif;font-size:18px;letter-spacing:1px;color:var(--text);line-height:1.3}
+.hours-card.closed-card .hours-card-time{font-size:13px;letter-spacing:4px;color:var(--muted)}
+.hours-card-dot{width:8px;height:8px;border-radius:50%;background:var(--neon);margin:16px auto 0;box-shadow:0 0 8px var(--neon)}
+.hours-card.closed-card .hours-card-dot{background:var(--muted);box-shadow:none}
+
+/* FOOTER */
+footer{padding:60px 6%;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--footer-border)}
+.footer-logo{font-family:'Orbitron',sans-serif;font-size:18px;letter-spacing:3px}
+.footer-logo span{color:var(--neon)}
+footer p{font-size:12px;color:var(--muted);letter-spacing:1px}
+.footer-tagline{font-size:11px;color:var(--muted);letter-spacing:3px;text-transform:uppercase;opacity:.4}
+.footer-links{display:flex;gap:24px}
+.footer-links a{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .3s}
+.footer-links a:hover{color:var(--neon)}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* HAMBURGER */
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none}
+.hamburger span{display:block;width:24px;height:2px;background:var(--text);transition:all .3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--bg);z-index:800;flex-direction:column;align-items:center;justify-content:center;gap:36px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:'Orbitron',sans-serif;font-size:22px;letter-spacing:4px;text-transform:uppercase;color:var(--text);text-decoration:none;transition:color .3s}
+.mobile-menu a:hover,.mobile-menu a.active{color:var(--neon)}
+.mobile-menu .mob-cta{padding:14px 40px;border:1px solid var(--neon);color:var(--neon);font-size:14px}
+.mobile-menu .mob-toggle{margin-top:12px}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .philosophy{grid-template-columns:1fr;gap:60px}
+  .philosophy-img{height:420px}
+  .phil-img-accent{display:none}
+  .programs-grid{grid-template-columns:1fr 1fr}
+  .programs-grid .prog-card:first-child{grid-column:span 2}
+  .experience{grid-template-columns:1fr;gap:40px}
+  .exp-left h2{position:static}
+}
+@media(max-width:768px){
+  nav{padding:18px 5%}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .hero{padding:0 5% 8vh}
+  .hero-bg{background:linear-gradient(to bottom,rgba(26,13,20,.7) 0%,rgba(26,13,20,.95) 100%),url('https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1200') center/cover no-repeat}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat-cell{padding:32px 20px}
+  .stat-num{font-size:48px}
+  .philosophy{padding:60px 5%;gap:40px}
+  .philosophy-img{height:320px}
+  .phil-tag{left:0}
+  .programs{padding:60px 5%}
+  .programs-grid{grid-template-columns:1fr}
+  .programs-grid .prog-card:first-child{grid-column:span 1}
+  .prog-img{height:280px}
+  .section-header{flex-direction:column;align-items:flex-start;gap:12px}
+  .section-header p{text-align:left;max-width:100%}
+  .pull-quote{padding:60px 5%}
+  .experience{padding:60px 5%}
+  .exp-item{padding:24px 20px;gap:16px}
+  .timings{padding:60px 5%}
+  .hours-cards{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:16px;text-align:center;padding:40px 5%}
+}
+@media(max-width:480px){
+  .stats{grid-template-columns:1fr}
+  .stat-num{font-size:40px}
+  .marquee-item{font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="index.html" class="nav-logo">She<span>Strength</span></a>
+  <div class="nav-links">
+    <a href="index.html" class="active">Home</a>
+    <a href="programs.html">Programs</a>
+    <a href="coaches.html">Coaches</a>
+    <a href="contact.html">Contact</a>
+    <button class="theme-toggle" id="themeToggle" title="Toggle light/dark mode"></button>
+    <a href="contact.html" class="nav-cta">Join Now</a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" class="active">Home</a>
+  <a href="programs.html">Programs</a>
+  <a href="coaches.html">Coaches</a>
+  <a href="contact.html">Contact</a>
+  <a href="contact.html" class="mob-cta">Join Now</a>
+  <button class="theme-toggle mob-toggle" id="themeToggleMob"></button>
+</div>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Women-only training</div>
+    <h1>STRONG<br>IS BEAUTIFUL</h1>
+    <p class="hero-sub">Train without limits. Build real strength. A space designed entirely for women who mean it.</p>
+    <div class="hero-actions">
+      <a href="contact.html" class="btn-primary">Join Now</a>
+      <a href="programs.html" class="btn-ghost">See Programs</a>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Strength Training</span>
+    <span class="marquee-item">Women Only</span>
+    <span class="marquee-item">Fat Loss</span>
+    <span class="marquee-item">Personal Coaching</span>
+    <span class="marquee-item">Real Results</span>
+    <span class="marquee-item">Discipline Builds Confidence</span>
+    <span class="marquee-item">Strength Training</span>
+    <span class="marquee-item">Women Only</span>
+    <span class="marquee-item">Fat Loss</span>
+    <span class="marquee-item">Personal Coaching</span>
+    <span class="marquee-item">Real Results</span>
+    <span class="marquee-item">Discipline Builds Confidence</span>
+  </div>
+</div>
+
+<div class="stats reveal">
+  <div class="stat-cell"><div class="stat-num">500+</div><div class="stat-label">Active Members</div></div>
+  <div class="stat-cell"><div class="stat-num">12</div><div class="stat-label">Expert Coaches</div></div>
+  <div class="stat-cell"><div class="stat-num">3</div><div class="stat-label">Specialized Programs</div></div>
+  <div class="stat-cell"><div class="stat-num">8+</div><div class="stat-label">Years of Impact</div></div>
+</div>
+
+<section class="philosophy">
+  <div class="philosophy-img reveal">
+    <div class="phil-img-main"></div>
+    <div class="phil-img-accent"></div>
+    <div class="phil-tag">Est. 2017</div>
+  </div>
+  <div class="philosophy-text reveal">
+    <span class="overline">Our Philosophy</span>
+    <h2>THIS ISN'T<br>A <em>TREND</em></h2>
+    <p>We didn't build SheStrength to be another gym. We built it to be a home — a place where women lift without apology, push without limits, and leave stronger than they arrived.</p>
+    <p>Strength is earned through consistency, not shortcuts. Every program, every session, every rep is designed with one thing in mind: your long-term transformation.</p>
+  </div>
+</section>
+
+<section class="programs" id="programs">
+  <div class="section-header reveal">
+    <h2>Our <span>Programs</span></h2>
+    <p>Designed for women who want lasting results, not quick fixes.</p>
+  </div>
+  <div class="programs-grid reveal">
+    <div class="prog-card">
+      <div class="prog-img" style="background-image:url('https://images.unsplash.com/photo-1517963879433-6ad2b056d712?w=900')"></div>
+      <div class="prog-overlay">
+        <div class="prog-num">01</div>
+        <div class="prog-tag">Foundation</div>
+        <div class="prog-title">Strength Training</div>
+        <div class="prog-desc">Progressive lifting that builds power, posture, and confidence from the ground up.</div>
+      </div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-img" style="background-image:url('https://images.unsplash.com/photo-1558611848-73f7eb4001a1?w=700')"></div>
+      <div class="prog-overlay">
+        <div class="prog-num">02</div>
+        <div class="prog-tag">Transformation</div>
+        <div class="prog-title">Fat Loss</div>
+        <div class="prog-desc">Burn fat without sacrificing strength or energy.</div>
+      </div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-img" style="background-image:url('https://images.unsplash.com/photo-1571019613576-2b22c76fd955?w=700')"></div>
+      <div class="prog-overlay">
+        <div class="prog-num">03</div>
+        <div class="prog-tag">Tailored</div>
+        <div class="prog-title">Personal Coaching</div>
+        <div class="prog-desc">Plans built specifically for your body and your goals.</div>
+      </div>
+    </div>
+  </div>
+  <div class="view-all-wrap reveal">
+    <a href="programs.html" class="btn-outline">View All Programs</a>
+  </div>
+</section>
+
+<section class="pull-quote">
+  <blockquote class="reveal">
+    <p>"Your body is capable of far <em>more</em> than you have ever allowed yourself to believe."</p>
+    <cite>— The SheStrength Promise</cite>
+  </blockquote>
+</section>
+
+<section class="experience" id="experience">
+  <div class="exp-left reveal"><h2>The <span>Experience</span></h2></div>
+  <div class="exp-list">
+    <div class="exp-item reveal">
+      <div class="exp-icon">◈</div>
+      <div class="exp-text"><h4>A Safe Space</h4><p>Women-only environment where you train without judgment, comparison, or distraction.</p></div>
+    </div>
+    <div class="exp-item reveal">
+      <div class="exp-icon">◉</div>
+      <div class="exp-text"><h4>Clear, Structured Plans</h4><p>No guesswork. Every session is purposeful. You'll always know exactly what to do and why.</p></div>
+    </div>
+    <div class="exp-item reveal">
+      <div class="exp-icon">◍</div>
+      <div class="exp-text"><h4>Real, Lasting Results</h4><p>We measure success in strength gained, habits built, and confidence earned.</p></div>
+    </div>
+    <div class="exp-item reveal">
+      <div class="exp-icon">◎</div>
+      <div class="exp-text"><h4>Expert Coaching</h4><p>Our coaches specialize in female physiology — they don't just count reps, they build athletes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="timings" id="timings">
+  <div class="timings-header reveal">
+    <span class="overline">We're Open</span>
+    <h2>Opening <span>Hours</span></h2>
+    <p>Train early, train late — always on your schedule.</p>
+  </div>
+  <div class="hours-cards reveal">
+    <div class="hours-card open">
+      <div class="hours-card-day">Monday – Friday</div>
+      <div class="hours-card-time">7:00 AM<br>– 10:00 PM</div>
+      <div class="hours-card-dot"></div>
+    </div>
+    <div class="hours-card open">
+      <div class="hours-card-day">Saturday</div>
+      <div class="hours-card-time">8:00 AM<br>– 8:00 PM</div>
+      <div class="hours-card-dot"></div>
+    </div>
+    <div class="hours-card closed-card">
+      <div class="hours-card-day">Sunday</div>
+      <div class="hours-card-time">CLOSED</div>
+      <div class="hours-card-dot"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">She<span>Strength</span></div>
+  <div class="footer-tagline">Karachi, PK · Est. 2017</div>
+</footer>
+
+<script>
+const themeToggle = document.getElementById('themeToggle');
+const themeToggleMob = document.getElementById('themeToggleMob');
+function toggleTheme(){ document.body.classList.toggle('light-mode'); }
+themeToggle.addEventListener('click', toggleTheme);
+themeToggleMob.addEventListener('click', toggleTheme);
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+  document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+});
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((e,i) => { if(e.isIntersecting){ setTimeout(()=>e.target.classList.add('visible'),i*80); observer.unobserve(e.target); } });
+},{threshold:.1});
+reveals.forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

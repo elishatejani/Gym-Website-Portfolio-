@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SheStrength — Join Us</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--neon:#ff2f92;--bg:#1a0d14;--surface:rgba(255,47,146,0.05);--text:#f2dce8;--muted:#c08098;--nav-bg:rgba(26,13,20,0.92);--footer-border:rgba(255,47,146,0.12);--input-bg:rgba(255,47,146,0.05);--input-border:rgba(255,47,146,0.25);--input-focus:rgba(255,47,146,0.5)}
+body.light-mode{--bg:#fdf0f6;--surface:rgba(255,47,146,0.05);--text:#1a0010;--muted:#884466;--nav-bg:rgba(253,240,246,0.92);--footer-border:rgba(255,47,146,0.12);--input-bg:rgba(255,47,146,0.06);--input-border:rgba(255,47,146,0.3);--input-focus:rgba(255,47,146,0.6)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Poppins',sans-serif;overflow-x:hidden;transition:background .4s,color .4s}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:1000;opacity:.6}
+nav{position:fixed;top:0;width:100%;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;z-index:900;transition:background .4s}
+nav.scrolled{background:var(--nav-bg);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,47,146,.2)}
+.nav-logo{font-family:'Orbitron',sans-serif;font-size:22px;letter-spacing:4px;color:var(--text);text-decoration:none}
+.nav-logo span{color:var(--neon)}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:12px;letter-spacing:2px;text-transform:uppercase;transition:color .3s}
+.nav-links a:hover,.nav-links a.active{color:var(--neon)}
+.nav-cta{padding:10px 24px;border:1px solid var(--neon);border-radius:2px;color:var(--neon)!important;font-size:11px!important;letter-spacing:3px!important;transition:background .3s,color .3s!important}
+.nav-cta:hover{background:var(--neon)!important;color:#000!important}
+.theme-toggle{width:44px;height:24px;border-radius:12px;background:rgba(255,47,146,.2);border:1.5px solid rgba(255,47,146,.5);cursor:pointer;position:relative;flex-shrink:0}
+.theme-toggle::after{content:'🌙';position:absolute;top:50%;left:3px;transform:translateY(-50%);font-size:13px;line-height:1}
+body.light-mode .theme-toggle::after{content:'☀️';left:22px}
+.page-hero{min-height:70vh;position:relative;display:flex;align-items:flex-end;padding:0 6% 10vh;overflow:hidden}
+.page-hero-bg{position:absolute;inset:0;background:linear-gradient(to right,rgba(26,13,20,.92) 45%,rgba(26,13,20,.2) 100%),url('https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=1600') center/cover no-repeat}
+body.light-mode .page-hero-bg{background:linear-gradient(to right,rgba(253,240,246,.93) 45%,rgba(253,240,246,.1) 100%),url('https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=1600') center/cover no-repeat}
+.page-hero-content{position:relative;z-index:2;padding-top:140px}
+.page-eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--neon);margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.page-eyebrow::before{content:'';width:32px;height:1px;background:var(--neon)}
+.page-hero h1{font-family:'Orbitron',sans-serif;font-size:clamp(44px,7vw,90px);line-height:1.05;letter-spacing:2px;color:var(--neon);text-shadow:0 0 14px var(--neon),0 0 40px var(--neon)}
+.page-hero p{margin-top:20px;font-size:15px;color:var(--muted);max-width:480px;line-height:1.8;font-weight:300}
+.contact-section{padding:100px 6%;display:grid;grid-template-columns:1fr 1.2fr;gap:100px;align-items:start}
+.contact-info h2{font-family:'Orbitron',sans-serif;font-size:clamp(24px,3vw,36px);letter-spacing:2px;color:var(--text);margin-bottom:24px;line-height:1.2}
+.contact-info h2 span{color:var(--neon)}
+.contact-info>p{font-size:14px;color:var(--muted);line-height:1.9;font-weight:300;margin-bottom:48px}
+.contact-details{display:flex;flex-direction:column;gap:28px}
+.contact-detail{display:flex;gap:18px;align-items:flex-start}
+.contact-detail-icon{width:44px;height:44px;border:1px solid rgba(255,47,146,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;color:var(--neon)}
+.contact-detail-text h5{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--neon);margin-bottom:6px}
+.contact-detail-text p{font-size:14px;color:var(--text);font-weight:400}
+.contact-detail-text span{display:block;font-size:12px;color:var(--muted);font-weight:300;margin-top:2px}
+.hours-mini{margin-top:48px;padding-top:40px;border-top:1px solid rgba(255,47,146,.15)}
+.hours-mini h4{font-family:'Orbitron',sans-serif;font-size:14px;letter-spacing:2px;color:var(--text);margin-bottom:20px}
+.hours-mini-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,47,146,.08);font-size:13px}
+.hours-mini-row:last-child{border-bottom:none}
+.hours-mini-row span:first-child{color:var(--muted)}
+.hours-mini-row span:last-child{font-family:'Orbitron',sans-serif;font-size:13px;color:var(--text)}
+.hours-mini-row span.closed{color:var(--muted);opacity:.5}
+.form-label-top{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--neon);margin-bottom:16px;display:block}
+.contact-form-wrap h2{font-family:'Orbitron',sans-serif;font-size:clamp(22px,3vw,32px);letter-spacing:2px;color:var(--text);margin-bottom:40px;line-height:1.2}
+.form-group{margin-bottom:24px}
+.form-group label{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:16px 20px;background:var(--input-bg);border:1px solid var(--input-border);color:var(--text);font-family:'Poppins',sans-serif;font-size:14px;border-radius:2px;outline:none;transition:border-color .3s,background .3s;-webkit-appearance:none}
+.form-group input::placeholder,.form-group textarea::placeholder{color:var(--muted);opacity:.6}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--input-focus);background:rgba(255,47,146,.08)}
+.form-group select option{background:#1a0d14;color:#f2dce8}
+.form-group textarea{resize:vertical;min-height:130px;line-height:1.6}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.form-submit{width:100%;padding:18px;background:var(--neon);color:#000;font-family:'Poppins',sans-serif;font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;border:none;border-radius:2px;cursor:pointer;transition:transform .2s,box-shadow .2s;margin-top:8px}
+.form-submit:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(255,47,146,.5)}
+.form-note{font-size:12px;color:var(--muted);text-align:center;margin-top:16px;opacity:.7}
+.form-success{display:none;text-align:center;padding:60px 40px}
+.form-success.show{display:block}
+.form-success .success-icon{font-size:48px;margin-bottom:20px}
+.form-success h3{font-family:'Orbitron',sans-serif;font-size:24px;letter-spacing:2px;color:var(--neon);margin-bottom:12px}
+.form-success p{font-size:14px;color:var(--muted);line-height:1.7}
+.map-band{padding:0 6% 100px}
+.map-inner{border:1px solid rgba(255,47,146,.2);border-radius:4px;height:320px;background:var(--surface);display:flex;align-items:center;justify-content:center}
+.map-placeholder{text-align:center}
+.map-placeholder p{font-family:'Orbitron',sans-serif;font-size:13px;letter-spacing:3px;color:var(--muted);margin-top:12px}
+.map-pin{font-size:48px}
+footer{padding:60px 6%;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--footer-border)}
+.footer-logo{font-family:'Orbitron',sans-serif;font-size:18px;letter-spacing:3px}
+.footer-logo span{color:var(--neon)}
+footer p{font-size:12px;color:var(--muted);letter-spacing:1px}
+.footer-tagline{font-size:11px;color:var(--muted);letter-spacing:3px;text-transform:uppercase;opacity:.4}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+/* HAMBURGER */
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none}
+.hamburger span{display:block;width:24px;height:2px;background:var(--text);transition:all .3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--bg);z-index:800;flex-direction:column;align-items:center;justify-content:center;gap:36px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:'Orbitron',sans-serif;font-size:22px;letter-spacing:4px;text-transform:uppercase;color:var(--text);text-decoration:none;transition:color .3s}
+.mobile-menu a:hover,.mobile-menu a.active{color:var(--neon)}
+.mobile-menu .mob-cta{padding:14px 40px;border:1px solid var(--neon);color:var(--neon);font-size:14px}
+@media(max-width:900px){.contact-section{grid-template-columns:1fr;gap:60px}}
+@media(max-width:600px){.form-row{grid-template-columns:1fr}}
+@media(max-width:768px){nav{padding:18px 5%}.nav-links{display:none}.hamburger{display:flex}.page-hero{min-height:55vh}.page-hero h1{font-size:clamp(36px,10vw,60px)}.contact-section{padding:60px 5%}.map-band{padding:0 5% 60px}footer{flex-direction:column;gap:16px;text-align:center;padding:40px 5%}}
+@media(max-width:480px){.page-hero h1{font-size:clamp(30px,9vw,48px)}.contact-detail-icon{width:36px;height:36px;font-size:13px}}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <a href="index.html" class="nav-logo">She<span>Strength</span></a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="programs.html">Programs</a>
+    <a href="coaches.html">Coaches</a>
+    <a href="contact.html" class="active">Contact</a>
+    <button class="theme-toggle" id="themeToggle"></button>
+    <a href="contact.html" class="nav-cta">Join Now</a>
+  </div>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="programs.html">Programs</a>
+  <a href="coaches.html">Coaches</a>
+  <a href="contact.html" class="active">Contact</a>
+  <a href="contact.html" class="mob-cta">Join Now</a>
+  <button class="theme-toggle" id="themeToggleMob"></button>
+</div>
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-content">
+    <div class="page-eyebrow">Get Started</div>
+    <h1>JOIN<br>SHESTRENGTH</h1>
+    <p>Take the first step. Fill out the form and we'll be in touch within 24 hours to get you started.</p>
+  </div>
+</section>
+
+<section class="contact-section">
+  <div class="contact-info reveal">
+    <h2>Come Train<br>With <span>Us</span></h2>
+    <p>Whether you're brand new to the gym or a seasoned lifter looking for a better space — you're welcome here. Reach out and let's figure out the right program for you.</p>
+    <div class="contact-details">
+      <div class="contact-detail">
+        <div class="contact-detail-icon">◎</div>
+        <div class="contact-detail-text">
+          <h5>Location</h5>
+          <p>Block 5, Clifton, Karachi</p>
+          <span>Near Sea View — Free Parking Available</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">◉</div>
+        <div class="contact-detail-text">
+          <h5>Phone / WhatsApp</h5>
+          <p>+92 300 123 4567</p>
+          <span>Available during gym hours</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">◈</div>
+        <div class="contact-detail-text">
+          <h5>Email</h5>
+          <p>hello@shestrength.pk</p>
+          <span>We respond within 24 hours</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="contact-form-wrap reveal">
+    <span class="form-label-top">Membership Enquiry</span>
+    <h2>Let's Get<br>You Started</h2>
+    <div id="formWrap">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Sara">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Khan">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="sara@example.com">
+      </div>
+      <div class="form-group">
+        <label>Phone / WhatsApp</label>
+        <input type="tel" placeholder="+92 300 000 0000">
+      </div>
+      <div class="form-group">
+        <label>I'm Interested In</label>
+        <select>
+          <option value="">— Select a Program —</option>
+          <option>Strength Training</option>
+          <option>Fat Loss Program</option>
+          <option>Personal Coaching</option>
+          <option>General Membership</option>
+          <option>Just Exploring</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tell Us About Your Goals (optional)</label>
+        <textarea placeholder="E.g. I want to build strength, lose weight, train 3x a week..."></textarea>
+      </div>
+      <button class="form-submit" id="submitBtn">Send Enquiry →</button>
+      <p class="form-note">We'll get back to you within 24 hours. No spam, ever.</p>
+    </div>
+    <div class="form-success" id="formSuccess">
+      <div class="success-icon">✦</div>
+      <h3>You're In!</h3>
+      <p>Thanks for reaching out. One of our coaches will contact you within 24 hours to get you started on your SheStrength journey.</p>
+    </div>
+  </div>
+</section>
+
+<div class="map-band">
+  <div class="map-inner reveal">
+    <div class="map-placeholder">
+      <div class="map-pin">📍</div>
+      <p>Block 5, Clifton, Karachi</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">She<span>Strength</span></div>
+  <p>© 2025 SheStrength · Strong Women Train Here</p>
+  <div class="footer-tagline">Karachi, PK · Est. 2017</div>
+</footer>
+
+<script>
+const themeToggle = document.getElementById('themeToggle');
+const themeToggleMob = document.getElementById('themeToggleMob');
+function toggleTheme(){ document.body.classList.toggle('light-mode'); }
+themeToggle.addEventListener('click', toggleTheme);
+themeToggleMob.addEventListener('click', toggleTheme);
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+  document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+});
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 80); observer.unobserve(e.target); }
+  });
+}, { threshold: .1 });
+reveals.forEach(el => observer.observe(el));
+nav.classList.add('scrolled');
+document.getElementById('submitBtn').addEventListener('click', () => {
+  document.getElementById('formWrap').style.display = 'none';
+  document.getElementById('formSuccess').classList.add('show');
+});
+</script>
+</body>
+</html>

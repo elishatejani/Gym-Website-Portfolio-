@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SheStrength — Programs</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--neon:#ff2f92;--bg:#1a0d14;--surface:rgba(255,47,146,0.05);--text:#f2dce8;--muted:#c08098;--nav-bg:rgba(26,13,20,0.92);--footer-border:rgba(255,47,146,0.12);--section-alt:rgba(255,47,146,0.03);--exp-border:rgba(255,47,146,0.35);--exp-hover-bg:rgba(255,47,146,0.07)}
+body.light-mode{--bg:#fdf0f6;--surface:rgba(255,47,146,0.05);--text:#1a0010;--muted:#884466;--nav-bg:rgba(253,240,246,0.92);--footer-border:rgba(255,47,146,0.12);--section-alt:rgba(255,47,146,0.04);--exp-border:rgba(255,47,146,0.4);--exp-hover-bg:rgba(255,47,146,0.08)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Poppins',sans-serif;overflow-x:hidden;transition:background .4s,color .4s}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:1000;opacity:.6}
+nav{position:fixed;top:0;width:100%;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;z-index:900;transition:background .4s}
+nav.scrolled{background:var(--nav-bg);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,47,146,.2)}
+.nav-logo{font-family:'Orbitron',sans-serif;font-size:22px;letter-spacing:4px;color:var(--text);text-decoration:none}
+.nav-logo span{color:var(--neon)}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:12px;letter-spacing:2px;text-transform:uppercase;transition:color .3s}
+.nav-links a:hover,.nav-links a.active{color:var(--neon)}
+.nav-cta{padding:10px 24px;border:1px solid var(--neon);border-radius:2px;color:var(--neon)!important;font-size:11px!important;letter-spacing:3px!important;transition:background .3s,color .3s!important}
+.nav-cta:hover{background:var(--neon)!important;color:#000!important}
+.theme-toggle{width:44px;height:24px;border-radius:12px;background:rgba(255,47,146,.2);border:1.5px solid rgba(255,47,146,.5);cursor:pointer;position:relative;flex-shrink:0;transition:background .3s}
+.theme-toggle::after{content:'🌙';position:absolute;top:50%;left:3px;transform:translateY(-50%);font-size:13px;line-height:1}
+body.light-mode .theme-toggle::after{content:'☀️';left:22px}
+
+/* PAGE HERO */
+.page-hero{min-height:55vh;position:relative;display:flex;align-items:flex-end;padding:0 6% 8vh;overflow:hidden}
+.page-hero-bg{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(26,13,20,.5) 0%,rgba(26,13,20,.95) 100%),url('https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=1600') center/cover no-repeat}
+body.light-mode .page-hero-bg{background:linear-gradient(to bottom,rgba(253,240,246,.5) 0%,rgba(253,240,246,.97) 100%),url('https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=1600') center/cover no-repeat}
+.page-hero-bg::after{content:'';position:absolute;bottom:0;left:0;right:0;height:200px;background:linear-gradient(to top,var(--bg),transparent)}
+.page-hero-content{position:relative;z-index:2;padding-top:140px}
+
+.page-eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--neon);margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.page-eyebrow::before{content:'';width:32px;height:1px;background:var(--neon)}
+.page-hero h1{font-family:'Orbitron',sans-serif;font-size:clamp(44px,7vw,90px);line-height:1.05;letter-spacing:2px;color:var(--neon);text-shadow:0 0 14px var(--neon),0 0 40px var(--neon)}
+.page-hero p{margin-top:20px;font-size:15px;color:var(--muted);max-width:500px;line-height:1.8;font-weight:300}
+
+/* PROGRAMS FULL */
+.programs-full{padding:80px 6%}
+.prog-section{margin-bottom:100px}
+.prog-section-num{font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:4px;color:var(--neon);margin-bottom:12px}
+.prog-section h2{font-family:'Orbitron',sans-serif;font-size:clamp(28px,4vw,48px);letter-spacing:2px;color:var(--text);line-height:1.1;margin-bottom:32px}
+.prog-layout{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.prog-layout.reverse{direction:rtl}
+.prog-layout.reverse>*{direction:ltr}
+.prog-photo{height:480px;border-radius:4px;background-size:cover;background-position:center;border:1px solid rgba(255,47,146,.2);position:relative;overflow:hidden}
+.prog-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(26,13,20,.6),transparent 50%)}
+body.light-mode .prog-photo::after{background:linear-gradient(to top,rgba(253,240,246,.4),transparent 50%)}
+.prog-info p{font-size:15px;color:var(--muted);line-height:1.9;font-weight:300;margin-bottom:24px}
+.prog-details{display:flex;flex-direction:column;gap:16px;margin-bottom:32px}
+.prog-detail{display:flex;gap:16px;align-items:flex-start}
+.prog-detail-icon{width:36px;height:36px;border:1px solid rgba(255,47,146,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--neon);flex-shrink:0}
+.prog-detail-text h5{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--text);margin-bottom:4px}
+.prog-detail-text p{font-size:13px;color:var(--muted);font-weight:300}
+.btn-primary{display:inline-block;padding:14px 40px;background:var(--neon);color:#000;text-decoration:none;font-size:12px;font-weight:500;letter-spacing:3px;text-transform:uppercase;border-radius:2px;transition:transform .2s,box-shadow .2s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(255,47,146,.5)}
+.divider{width:100%;height:1px;background:linear-gradient(to right,transparent,rgba(255,47,146,.25),transparent);margin-bottom:100px}
+
+/* PRICING */
+.pricing{padding:80px 6%;background:var(--section-alt);border-top:1px solid rgba(255,47,146,.1)}
+.pricing h2{font-family:'Orbitron',sans-serif;font-size:clamp(28px,4vw,44px);letter-spacing:2px;color:var(--text);text-align:center;margin-bottom:12px}
+.pricing h2 span{color:var(--neon)}
+.pricing-sub{text-align:center;color:var(--muted);font-size:14px;margin-bottom:60px}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(255,47,146,.1);max-width:1000px;margin:0 auto}
+.price-card{background:var(--bg);padding:48px 36px;position:relative;transition:background .3s}
+.price-card.featured{background:rgba(255,47,146,.07)}
+.price-card.featured::before{content:'POPULAR';position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:var(--neon);color:#000;font-size:9px;letter-spacing:3px;padding:5px 16px;font-weight:700}
+.price-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--neon);margin-bottom:16px}
+.price-name{font-family:'Orbitron',sans-serif;font-size:22px;letter-spacing:1px;color:var(--text);margin-bottom:24px}
+.price-amount{font-family:'Orbitron',sans-serif;font-size:48px;color:var(--text);line-height:1;margin-bottom:8px}
+.price-amount span{font-size:16px;color:var(--muted)}
+.price-period{font-size:11px;color:var(--muted);letter-spacing:2px;margin-bottom:32px}
+.price-features{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:36px}
+.price-features li{font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;font-weight:300}
+.price-features li::before{content:'✦';color:var(--neon);font-size:9px;margin-top:4px;flex-shrink:0}
+.btn-outline{display:inline-block;padding:13px 32px;border:1px solid var(--neon);color:var(--neon);text-decoration:none;font-size:11px;letter-spacing:3px;text-transform:uppercase;border-radius:2px;transition:background .3s,color .3s;width:100%;text-align:center}
+.btn-outline:hover,.price-card.featured .btn-outline{background:var(--neon);color:#000}
+
+footer{padding:60px 6%;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--footer-border)}
+.footer-logo{font-family:'Orbitron',sans-serif;font-size:18px;letter-spacing:3px}
+.footer-logo span{color:var(--neon)}
+footer p{font-size:12px;color:var(--muted);letter-spacing:1px}
+.footer-links{display:flex;gap:24px}
+.footer-links a{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .3s}
+.footer-links a:hover{color:var(--neon)}
+.footer-tagline{font-size:11px;color:var(--muted);letter-spacing:3px;text-transform:uppercase;opacity:.4}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* HAMBURGER */
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none}
+.hamburger span{display:block;width:24px;height:2px;background:var(--text);transition:all .3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--bg);z-index:800;flex-direction:column;align-items:center;justify-content:center;gap:36px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:'Orbitron',sans-serif;font-size:22px;letter-spacing:4px;text-transform:uppercase;color:var(--text);text-decoration:none;transition:color .3s}
+.mobile-menu a:hover,.mobile-menu a.active{color:var(--neon)}
+.mobile-menu .mob-cta{padding:14px 40px;border:1px solid var(--neon);color:var(--neon);font-size:14px}
+
+@media(max-width:900px){
+  .prog-layout,.prog-layout.reverse{grid-template-columns:1fr;direction:ltr}
+  .prog-photo{height:320px}
+  .pricing-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  nav{padding:18px 5%}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .page-hero{min-height:55vh}
+  .page-hero h1{font-size:clamp(36px,10vw,60px)}
+  .programs-full{padding:60px 5%}
+  .prog-section{margin-bottom:60px}
+  .prog-photo{height:260px}
+  .pricing{padding:60px 5%}
+  .pricing-grid{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:16px;text-align:center;padding:40px 5%}
+}
+@media(max-width:480px){
+  .page-hero h1{font-size:clamp(30px,9vw,48px)}
+  .prog-detail{flex-direction:column;gap:10px}
+}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <a href="index.html" class="nav-logo">She<span>Strength</span></a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="programs.html" class="active">Programs</a>
+    <a href="coaches.html">Coaches</a>
+    <a href="contact.html">Contact</a>
+    <button class="theme-toggle" id="themeToggle" title="Toggle light/dark mode"></button>
+    <a href="contact.html" class="nav-cta">Join Now</a>
+  </div>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="programs.html" class="active">Programs</a>
+  <a href="coaches.html">Coaches</a>
+  <a href="contact.html">Contact</a>
+  <a href="contact.html" class="mob-cta">Join Now</a>
+  <button class="theme-toggle" id="themeToggleMob"></button>
+</div>
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-content">
+    <div class="page-eyebrow">What We Offer</div>
+    <h1>OUR<br>PROGRAMS</h1>
+    <p>Three focused paths. One goal — making you the strongest version of yourself.</p>
+  </div>
+</section>
+
+<section class="programs-full">
+
+  <div class="prog-section reveal">
+    <div class="prog-section-num">01 — Foundation</div>
+    <h2>STRENGTH TRAINING</h2>
+    <div class="prog-layout">
+      <div class="prog-photo" style="background-image:url('https://images.unsplash.com/photo-1517963879433-6ad2b056d712?w=900')"></div>
+      <div class="prog-info">
+        <p>Our flagship program built around progressive overload — the science of getting consistently stronger over time. Whether you're picking up a barbell for the first time or looking to break through plateaus, this program meets you exactly where you are.</p>
+        <p>Every session is structured, every rep is intentional, and every week you leave a little more powerful than when you arrived.</p>
+        <div class="prog-details">
+          <div class="prog-detail">
+            <div class="prog-detail-icon">◈</div>
+            <div class="prog-detail-text"><h5>Schedule</h5><p>3–5 sessions per week, 60–75 min each</p></div>
+          </div>
+          <div class="prog-detail">
+            <div class="prog-detail-icon">◉</div>
+            <div class="prog-detail-text"><h5>Level</h5><p>All levels — beginner to advanced tracks available</p></div>
+          </div>
+          <div class="prog-detail">
+            <div class="prog-detail-icon">◍</div>
+            <div class="prog-detail-text"><h5>Focus</h5><p>Compound lifts, posture correction, progressive loading</p></div>
+          </div>
+        </div>
+        <a href="contact.html" class="btn-primary">Start This Program</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="prog-section reveal">
+    <div class="prog-section-num">02 — Transformation</div>
+    <h2>FAT LOSS</h2>
+    <div class="prog-layout reverse">
+      <div class="prog-photo" style="background-image:url('https://images.unsplash.com/photo-1558611848-73f7eb4001a1?w=700')"></div>
+      <div class="prog-info">
+        <p>This isn't cardio on a treadmill. Our fat loss program combines resistance training, metabolic conditioning, and smart nutrition guidance to help you burn fat while building and preserving lean muscle.</p>
+        <p>You'll feel energized, not depleted. Strong, not starved. Real transformation from the inside out.</p>
+        <div class="prog-details">
+          <div class="prog-detail">
+            <div class="prog-detail-icon">◈</div>
+            <div class="prog-detail-text"><h5>Schedule</h5><p>4 sessions per week, 50–60 min each</p></div>
+          </div>
+          <div class="prog-detail">
+            <div class="prog-detail-icon">◉</div>
+            <div class="prog-detail-text"><h5>Level</h5><p>Beginner to intermediate</p></div>
+          </div>
+          <div class="prog-detail">
+            <div class="prog-detail-icon">◍</div>
+            <div class="prog-detail-text"><h5>Focus</h5><p>HIIT, circuit training, metabolic strength work</p></div>
+          </div>
+        </div>
+        <a href="contact.html" class="btn-primary">Start This Program</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="prog-section reveal">
+    <div class="prog-section-num">03 — Tailored</div>
+    <h2>PERSONAL COACHING</h2>
+    <div class="prog-layout">
+      <div class="prog-photo" style="background-image:url('https://images.unsplash.com/photo-1571019613576-2b22c76fd955?w=700')"></div>
+      <div class="prog-info">
+        <p>Your body is unique. Your history, your hormones, your schedule — they're all yours. Our personal coaching program is built entirely around you: your goals, your timeline, and what your body actually needs.</p>
+        <p>One-on-one sessions with a dedicated coach who tracks your progress, adjusts your plan, and stays with you every step of the way.</p>
+        <div class="prog-details">
+          <div class="prog-detail">
+            <div class="prog-detail-icon">◈</div>
+            <div class="prog-detail-text"><h5>Schedule</h5><p>Fully flexible — built around your availability</p></div>
+          </div>
+          <div class="prog-detail">
+            <div class="prog-detail-icon">◉</div>
+            <div class="prog-detail-text"><h5>Level</h5><p>Any level — including post-injury and post-natal</p></div>
+          </div>
+          <div class="prog-detail">
+            <div class="prog-detail-icon">◍</div>
+            <div class="prog-detail-text"><h5>Focus</h5><p>Custom plan, monthly reassessment, nutrition guidance</p></div>
+          </div>
+        </div>
+        <a href="contact.html" class="btn-primary">Book a Consultation</a>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<section class="pricing">
+  <h2 class="reveal">Simple <span>Pricing</span></h2>
+  <p class="pricing-sub reveal">No hidden fees. No annual lock-ins. Cancel anytime.</p>
+  <div class="pricing-grid reveal">
+    <div class="price-card">
+      <div class="price-label">Basic</div>
+      <div class="price-name">Gym Access</div>
+      <div class="price-amount">PKR 4,500<span>/mo</span></div>
+      <div class="price-period">per month</div>
+      <ul class="price-features">
+        <li>Full gym access</li>
+        <li>Group classes (2/week)</li>
+        <li>Locker room access</li>
+        <li>App tracking</li>
+      </ul>
+      <a href="contact.html" class="btn-outline">Get Started</a>
+    </div>
+    <div class="price-card featured">
+      <div class="price-label">Most Popular</div>
+      <div class="price-name">Strength Program</div>
+      <div class="price-amount">PKR 8,500<span>/mo</span></div>
+      <div class="price-period">per month</div>
+      <ul class="price-features">
+        <li>Full gym access</li>
+        <li>Unlimited group classes</li>
+        <li>Monthly coach check-in</li>
+        <li>Customized training plan</li>
+        <li>Nutrition guidelines</li>
+      </ul>
+      <a href="contact.html" class="btn-outline">Get Started</a>
+    </div>
+    <div class="price-card">
+      <div class="price-label">Premium</div>
+      <div class="price-name">Personal Coaching</div>
+      <div class="price-amount">PKR 18,000<span>/mo</span></div>
+      <div class="price-period">per month</div>
+      <ul class="price-features">
+        <li>Full gym access</li>
+        <li>8 personal sessions/month</li>
+        <li>Weekly coach check-ins</li>
+        <li>Fully custom program</li>
+        <li>Nutrition & lifestyle plan</li>
+        <li>Priority booking</li>
+      </ul>
+      <a href="contact.html" class="btn-outline">Get Started</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">She<span>Strength</span></div>
+  <div class="footer-tagline">Karachi, PK · Est. 2017</div>
+</footer>
+
+<script>
+const themeToggle=document.getElementById('themeToggle');
+const themeToggleMob=document.getElementById('themeToggleMob');
+function toggleTheme(){ document.body.classList.toggle('light-mode'); }
+themeToggle.addEventListener('click',toggleTheme);
+themeToggleMob.addEventListener('click',toggleTheme);
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>60));
+const hamburger=document.getElementById('hamburger');
+const mobileMenu=document.getElementById('mobileMenu');
+hamburger.addEventListener('click',()=>{
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+  document.body.style.overflow=mobileMenu.classList.contains('open')?'hidden':'';
+});
+const reveals=document.querySelectorAll('.reveal');
+const observer=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*80);observer.unobserve(e.target);}});},{threshold:.1});
+reveals.forEach(el=>observer.observe(el));
+nav.classList.add('scrolled');
+</script>
+</body>
+</html>
